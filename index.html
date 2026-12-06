@@ -549,7 +549,8 @@ html:not(.pages) .pager{display:none}
     background:var(--surface);border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;box-shadow:0 8px 18px rgba(34,38,46,.06);padding:8px var(--gutter)}
   html.pages .nav::-webkit-scrollbar{display:none}
   html.pages .nav a{flex:none;padding:8px 14px;font-size:.95rem;border-radius:999px;border:1px solid var(--line);opacity:1}
-  html.pages .nav a.active{background:var(--brand);border-color:var(--brand);color:var(--brand-contrast);box-shadow:none}
+  html.pages .nav a.active,html.pages .nav a.active:hover,html.pages .nav a.active:focus{background:var(--brand);border-color:var(--brand);color:var(--brand-contrast);box-shadow:none} /* v0.6.1: no celular o toque deixa o :hover preso; a aba ativa não pode herdar o fundo do hover */
+  html.pages .nav a{-webkit-tap-highlight-color:transparent}
   html.pages .nav .btn{display:none}
   html.pages .header .bar{height:64px}
   html.pages .pg:not([data-pg="inicio"]){padding-top:calc(118px + env(safe-area-inset-top,0px))}
@@ -559,6 +560,112 @@ html:not(.pages) .pager{display:none}
 #video{scroll-margin-top:96px}
 @media (max-width:1160px){#video{scroll-margin-top:136px}}
 @media print{html.pages .pg{display:block!important}.pager{display:none!important}}
+
+/* ---------- trajetória em 40 segundos (v0.6.2): a carreira contada como um cronograma; sem JavaScript ou com movimento reduzido, fica o quadro final ---------- */
+.tj-sec{padding-top:0}
+.tj-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:18px}
+.tj-head h2{font-family:var(--f-display);font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.1;letter-spacing:-.01em;margin:0}
+.tj-head p{margin:0;color:var(--text-3,#646A74);font-size:.95rem}
+.tj{--g:#22262E;--g2:#2C313A;--ln:#3A404B;--mu:#8E939C;--tx:#C9CDD3;--ac:#5FB3AF;--ac2:#2A9D98;
+  position:relative;aspect-ratio:16/9;background:var(--g);color:#fff;border-radius:6px;overflow:hidden;container-type:inline-size;font-family:var(--f-body)}
+.tj-stage{position:absolute;inset:0;display:grid;grid-template-columns:44% 56%}
+.tj-cap{position:relative}
+.tj-s{position:absolute;inset:0;padding:6cqw 3.4cqw 6cqw 5.2cqw;display:flex;flex-direction:column;justify-content:center;opacity:0}
+.tj-s.fin{opacity:1}
+.tj-s.s0{--d:0s;--l:4.6s}.tj-s.s1{--d:4.6s;--l:5.8s}.tj-s.s2{--d:10.4s;--l:6s}.tj-s.s3{--d:16.4s;--l:8s}.tj-s.s4{--d:24.4s;--l:6s}.tj-s.s5{--d:30.4s;--l:6.8s}.tj-s.s6{--d:37.2s}
+.tj-ico{width:5.4cqw;height:5.4cqw;color:var(--ac);margin-bottom:1.6cqw}
+.tj-ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tj-y{font-family:var(--f-display);font-weight:700;font-size:1.35cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin:0 0 .8cqw}
+.tj-s h3{font-family:var(--f-display);font-weight:800;font-size:3.1cqw;line-height:1.06;letter-spacing:-.015em;margin:0 0 1.2cqw;color:#fff;text-wrap:balance}
+.tj-s p.tj-t{font-size:1.75cqw;line-height:1.42;color:var(--tx);margin:0;max-width:34ch}
+.tj-s .tj-big{font-size:4.2cqw}
+.tj-cube{width:9cqw;height:9cqw;margin-bottom:2cqw}
+.tj-cube .mk-top{fill:#4A505A}.tj-cube .mk-left{fill:#FFFFFF}.tj-cube .mk-right{fill:#8E939C}
+.tj-cube .mk-bar,.tj-cube .mk-bar2{fill:#22262E}.tj-cube .mk-bar2{opacity:.45}
+.tj-cube .mk-line{stroke:#0F6E6B;stroke-width:2;fill:none}
+.tj-chart{position:relative;display:flex;align-items:center;padding:3cqw 3.4cqw 3cqw 0}
+.tj-chart svg{width:100%;height:auto;display:block;overflow:visible}
+.tj-chart text{font-family:var(--f-display);fill:var(--tx)}
+.tj-lab{font-size:17px;font-weight:600}
+.tj-axis text{font-size:14px;fill:var(--mu);font-weight:500}
+.tj-axis line{stroke:var(--ln);stroke-width:1.5}
+.tj-grid line{stroke:var(--ln);stroke-width:1;stroke-dasharray:2 5}
+.tj-bar{fill:#6B717B;transform-box:fill-box;transform-origin:0 50%}
+.tj-bar.pos{fill:#8E939C}
+.tj-bar.now{fill:var(--ac)}
+.tj-hatch{fill:url(#tjHatch);transform-box:fill-box;transform-origin:0 50%}
+.tj-note{font-size:12.5px;fill:var(--mu)!important;font-weight:500}
+.tj-today line{stroke:var(--ac2);stroke-width:2.4;stroke-dasharray:6 5}
+.tj-today text{font-size:13px;fill:var(--ac)!important;font-weight:700;letter-spacing:.08em}
+.tj-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ac);transform-origin:0 50%;transform:scaleX(0)}
+.tj-ui{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;z-index:2}
+.tj-ui button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(34,38,46,.82);color:#fff;font:600 .85rem var(--f-display);cursor:pointer}
+.tj-ui button:hover{border-color:#fff}
+.tj-ui button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.tj-ui [hidden]{display:none}
+.tj-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--ac);color:#14181D;display:grid;place-items:center;cursor:pointer;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tj-play svg{width:30px;height:30px;margin-left:5px}
+.tj-play:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tj.tj-on .tj-play,.tj.tj-end .tj-play{display:none}
+.tj-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.tj-more{margin-top:14px;font-size:.95rem}
+/* tocando */
+.tj.tj-on .tj-s{animation:tjCap var(--l) linear var(--d) both}
+.tj.tj-on .tj-s.fin{animation:tjIn 1s ease var(--d) both}
+.tj.tj-on .tj-ico path,.tj.tj-on .tj-ico circle,.tj.tj-on .tj-ico rect{stroke-dasharray:1;animation:tjDraw 1.6s ease calc(var(--d) + .25s) both}
+.tj.tj-on .tj-bar,.tj.tj-on .tj-hatch{animation:tjGrow 1.5s cubic-bezier(.2,.7,.2,1) var(--d) both}
+.tj.tj-on .tj-lab,.tj.tj-on .tj-note{animation:tjFade .7s ease var(--d) both}
+.tj.tj-on .tj-lab.hi{animation:tjFade .7s ease var(--d) both,tjHi var(--l) linear var(--d)}
+.tj.tj-on .tj-axis,.tj.tj-on .tj-grid{animation:tjFade .8s ease 3.6s both}
+.tj.tj-on .tj-today{animation:tjFade .5s ease 4.4s both}
+.tj.tj-on .tj-today g{animation:tjToday 31.5s linear 4.6s both}
+.tj.tj-on .tj-today text{animation:tjFade .5s ease 35.6s both}
+.tj.tj-on .tj-cube path{animation:tjFade .6s ease both}
+.tj.tj-on .tj-cube .mk-top{animation-delay:.3s}.tj.tj-on .tj-cube .mk-left{animation-delay:.55s}.tj.tj-on .tj-cube .mk-right{animation-delay:.8s}
+.tj.tj-on .tj-cube .mk-bar,.tj.tj-on .tj-cube .mk-bar2{animation-delay:1.25s}.tj.tj-on .tj-cube .mk-line{animation-delay:1.7s}
+.tj.tj-on .tj-prog{animation:tjProg 42s linear both}
+.tj.tj-pz *{animation-play-state:paused!important}
+@keyframes tjCap{0%{opacity:0;transform:translateY(14px)}9%{opacity:1;transform:none}90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes tjIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes tjFade{from{opacity:0}to{opacity:1}}
+@keyframes tjGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tjDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes tjHi{0%,92%{fill:var(--ac)}100%{fill:var(--tx)}}
+@keyframes tjToday{0%{transform:translateX(-567.9px)}18.4%{transform:translateX(-425.4px)}37.5%{transform:translateX(-273px)}62.9%{transform:translateX(-85.5px)}81.9%{transform:translateX(-37.8px)}100%{transform:none}}
+@keyframes tjProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:700px){.tj:not(.wide){aspect-ratio:4/5}}
+.tj.tall{aspect-ratio:4/5}
+@media (max-width:700px){
+  .tj:not(.wide) .tj-stage{grid-template-columns:1fr;grid-template-rows:50% 50%}
+  .tj:not(.wide) .tj-s{padding:7cqw 7cqw 2cqw;justify-content:flex-end}
+  .tj:not(.wide) .tj-ico{width:11cqw;height:11cqw;margin-bottom:3cqw}
+  .tj:not(.wide) .tj-y{font-size:3cqw;margin-bottom:1.8cqw}
+  .tj:not(.wide) .tj-s h3{font-size:6.8cqw;margin-bottom:2.4cqw}
+  .tj:not(.wide) .tj-s .tj-big{font-size:8.4cqw}
+  .tj:not(.wide) .tj-s p.tj-t{font-size:3.9cqw}
+  .tj:not(.wide) .tj-cube{width:17cqw;height:17cqw;margin-bottom:3.5cqw}
+  .tj:not(.wide) .tj-chart{padding:3cqw 6cqw 4cqw 6cqw;align-items:center}
+  .tj-play{width:68px;height:68px}
+  .tj:not(.wide) .tj-ui{left:auto;right:12px;bottom:auto;top:12px}
+}
+.tj.tall .tj-ui{left:auto;right:12px;bottom:auto;top:12px}
+.tj.tall .tj-stage{grid-template-columns:1fr;grid-template-rows:50% 50%}
+.tj.tall .tj-s{padding:7cqw 7cqw 2cqw;justify-content:flex-end}
+.tj.tall .tj-ico{width:11cqw;height:11cqw;margin-bottom:3cqw}
+.tj.tall .tj-y{font-size:3cqw;margin-bottom:1.8cqw}
+.tj.tall .tj-s h3{font-size:6.8cqw;margin-bottom:2.4cqw}
+.tj.tall .tj-s .tj-big{font-size:8.4cqw}
+.tj.tall .tj-s p.tj-t{font-size:3.9cqw}
+.tj.tall .tj-cube{width:17cqw;height:17cqw;margin-bottom:3.5cqw}
+.tj.tall .tj-chart{padding:3cqw 6cqw 4cqw 6cqw;align-items:center}
+@media (prefers-reduced-motion:reduce){.tj *{animation:none!important}.tj-play,.tj-ui{display:none!important}}
+@media print{.tj-sec{display:none!important}}
+
+/* ---------- v0.6.2: acabamentos ---------- */
+@media (min-width:761px){.hero .eyebrow{max-width:620px}}          /* o título pequeno do topo quebra antes de encostar no cartão do cronograma */
+@media (max-width:760px){.hero-cap{display:none}}                  /* no celular a imagem quase some: sem legenda solta */
+html.pages #trajetoria{padding-bottom:clamp(24px,3vw,40px)} html.pages #campo{padding-top:clamp(8px,2vw,24px)}   /* sem vão entre Formação e Em campo */
+.pg[data-pg="inicio"] .pager{padding-block:22px 34px;border-top:0}
 
 /* ---------- impressão: vira um currículo estendido em preto no branco ---------- */
 @media print{
@@ -684,6 +791,93 @@ html:not(.pages) .pager{display:none}
         </div></details>
       </div>
     </div>
+  </div>
+</section>
+<!-- ============ Minha trajetória em 40 segundos (v0.6.2) ============ -->
+<section class="section tj-sec" id="trajetoria-40s" aria-labelledby="tjTitulo">
+  <div class="container">
+    <div class="tj-head">
+      <h2 id="tjTitulo"><span lang="pt-BR">Minha trajetória em 40 segundos</span><span lang="en">My path in 40 seconds</span></h2>
+      <p><span lang="pt-BR">Treze anos contados como um cronograma.</span><span lang="en">Thirteen years told as a project schedule.</span></p>
+    </div>
+    <div class="tj" id="tj">
+      <div class="tj-stage" aria-hidden="true">
+        <div class="tj-cap">
+          <div class="tj-s s0">
+            <svg class="tj-cube" viewBox="6 6 52 52"><path d="M32.0 8.0L52.78 20.0L32.0 32.0L11.22 20.0Z" class="mk-top"/><path d="M11.22 44.0L32.0 56.0L32.0 32.0L11.22 20.0Z" class="mk-left"/><path d="M52.78 44.0L32.0 56.0L32.0 32.0L52.78 20.0Z" class="mk-right"/><path d="M15.79 29.84L32.0 39.2L32.0 41.36L15.79 32.0Z" class="mk-bar"/><path d="M32.0 39.2L35.74 37.04L35.74 39.2L32.0 41.36Z" class="mk-bar2"/><path d="M21.61 37.76L32.0 43.76L32.0 45.92L21.61 39.92Z" class="mk-bar"/><path d="M32.0 43.76L41.35 38.36L41.35 40.52L32.0 45.92Z" class="mk-bar2"/><path d="M27.01 45.44L32.0 48.32L32.0 50.48L27.01 47.6Z" class="mk-bar"/><path d="M32.0 48.32L46.55 39.92L46.55 42.08L32.0 50.48Z" class="mk-bar2"/><path d="M32.0 33.92L32.0 54.08" class="mk-line" stroke-dasharray="2.4 1.8"/></svg>
+            <p class="tj-y">Rafael Oertel</p>
+            <h3 class="tj-big"><span lang="pt-BR">Treze anos em um cronograma.</span><span lang="en">Thirteen years in one schedule.</span></h3>
+            <p class="tj-t"><span lang="pt-BR">Engenheiro de produção. Planejamento, processos e governança.</span><span lang="en">Production engineer. Planning, processes and governance.</span></p>
+          </div>
+          <div class="tj-s s1">
+            <div class="tj-ico"><svg viewBox="0 0 48 48"><path pathLength="1" d="M3 18 24 9l21 9-21 9z"/><path pathLength="1" d="M12 22.5V32c0 3 5.5 6 12 6s12-3 12-6v-9.5"/><path pathLength="1" d="M45 18v11"/></svg></div>
+            <p class="tj-y">2008 – 2016</p>
+            <h3><span lang="pt-BR">A base: engenharia</span><span lang="en">The foundation: engineering</span></h3>
+            <p class="tj-t"><span lang="pt-BR">Engenharia de Produção na Gama Filho e pós em Engenharia de Petróleo, com foco em perfuração, na UFRJ.</span><span lang="en">Production Engineering at Gama Filho and a postgraduate degree in Petroleum Engineering, focused on drilling, at UFRJ.</span></p>
+          </div>
+          <div class="tj-s s2">
+            <div class="tj-ico"><svg viewBox="0 0 48 48"><path pathLength="1" d="M5 41h38"/><path pathLength="1" d="M11 35V25"/><path pathLength="1" d="M19 35V17"/><path pathLength="1" d="M27 35V21"/><path pathLength="1" d="M35 35V10"/><path pathLength="1" d="M9 18l9-7 8 5 13-9"/></svg></div>
+            <p class="tj-y">2012 – 2016 · Afferolab</p>
+            <h3><span lang="pt-BR">Consultoria: medir para decidir</span><span lang="en">Consulting: measure to decide</span></h3>
+            <p class="tj-t"><span lang="pt-BR">KPIs de performance financeira e de produtividade num portfólio de projetos. A conta VALE era mais de 40% dele.</span><span lang="en">Financial and productivity KPIs across a project portfolio. The VALE account was over 40% of it.</span></p>
+          </div>
+          <div class="tj-s s3">
+            <div class="tj-ico"><svg viewBox="0 0 48 48"><path pathLength="1" d="M13 39 17 20M35 39 31 20"/><path pathLength="1" d="M9 20h30"/><path pathLength="1" d="M21 20 24 4l3 16"/><path pathLength="1" d="M14 30h20"/><path pathLength="1" d="M3 42c3.5-2.5 6.5 2.5 10 0s6.5 2.5 10 0 6.5 2.5 10 0 6.5 2.5 10 0"/></svg></div>
+            <p class="tj-y">2017 – 2024 · Equinor <span lang="pt-BR">(via Accenture)</span><span lang="en">(through Accenture)</span></p>
+            <h3><span lang="pt-BR">Offshore: logística de perfuração</span><span lang="en">Offshore: drilling logistics</span></h3>
+            <p class="tj-t"><span lang="pt-BR">De Analista Marítimo a Coordenador de Operações Logísticas Offshore em 15 meses. Cinco anos embarcado, em escala 14x14.</span><span lang="en">From Marine Analyst to Offshore Logistics Operations Coordinator in 15 months. Five years offshore on a 14/14 rotation.</span></p>
+          </div>
+          <div class="tj-s s4">
+            <div class="tj-ico"><svg viewBox="0 0 48 48"><path pathLength="1" d="M3 31h42l-5 8H8z"/><path pathLength="1" d="M9 31v-6h9v6"/><path pathLength="1" d="M27 31V18h7v13"/><path pathLength="1" d="M39 31 43 13"/><path pathLength="1" d="M3 44c3.5-2.5 6.5 2.5 10 0s6.5 2.5 10 0 6.5 2.5 10 0 6.5 2.5 10 0"/></svg></div>
+            <p class="tj-y">2024 – 2025 · SBM Offshore</p>
+            <h3><span lang="pt-BR">Gestão de projetos em FPSOs</span><span lang="en">Project management on FPSOs</span></h3>
+            <p class="tj-t"><span lang="pt-BR">KPIs de disponibilidade, confiabilidade e manutenção para priorizar o backlog e planejar intervenções.</span><span lang="en">Availability, reliability and maintenance KPIs to prioritize the backlog and plan interventions.</span></p>
+          </div>
+          <div class="tj-s s5">
+            <div class="tj-ico"><svg viewBox="0 0 48 48"><rect pathLength="1" x="5" y="9" width="38" height="27" rx="4"/><path pathLength="1" d="M5 18h38"/><path pathLength="1" d="M17 18v9M29 18v9"/><circle pathLength="1" cx="14" cy="38" r="4"/><circle pathLength="1" cx="34" cy="38" r="4"/></svg></div>
+            <p class="tj-y"><span lang="pt-BR">2025 – hoje · Nova Macabu</span><span lang="en">2025 – today · Nova Macabu</span></p>
+            <h3><span lang="pt-BR">Transformação digital de uma transportadora</span><span lang="en">Digital transformation of a bus company</span></h3>
+            <p class="tj-t"><span lang="pt-BR">Um ERP construído do zero no Microsoft 365: mais de 35 módulos, 60 pessoas fora do papel em 8 meses e R$ 0 em software novo.</span><span lang="en">An ERP built from scratch on Microsoft 365: 35+ modules, 60 people off paper in 8 months and R$ 0 in new software.</span></p>
+          </div>
+          <div class="tj-s fin s6">
+            <p class="tj-y"><span lang="pt-BR">13 anos · 4 setores · um método</span><span lang="en">13 years · 4 industries · one method</span></p>
+            <h3 class="tj-big"><span lang="pt-BR">Mapear, construir, medir.</span><span lang="en">Map, build, measure.</span></h3>
+            <p class="tj-t"><span lang="pt-BR">Projetos no prazo, processos sob controle, em qualquer indústria.</span><span lang="en">Projects on schedule, processes under control, in any industry.</span></p>
+          </div>
+        </div>
+        <div class="tj-chart">
+          <svg viewBox="0 0 640 420">
+            <defs><pattern id="tjHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#8E939C"/><line x1="0" y1="0" x2="0" y2="7" stroke="#22262E" stroke-width="2.6"/></pattern></defs>
+            <g class="tj-grid"><line x1="20" y1="34" x2="20" y2="370"/><line x1="140" y1="34" x2="140" y2="370"/><line x1="260" y1="34" x2="260" y2="370"/><line x1="380" y1="34" x2="380" y2="370"/><line x1="500" y1="34" x2="500" y2="370"/><line x1="620" y1="34" x2="620" y2="370"/></g>
+            <g class="tj-axis"><line x1="20" y1="372" x2="620" y2="372"/><text x="20" y="396">2008</text><text x="140" y="396" text-anchor="middle">2012</text><text x="260" y="396" text-anchor="middle">2016</text><text x="380" y="396" text-anchor="middle">2020</text><text x="500" y="396" text-anchor="middle">2024</text><text x="620" y="396" text-anchor="end">2028</text></g>
+            <text class="tj-lab hi" x="20" y="54" style="--d:4.9s;--l:5.3s"><tspan lang="pt-BR">Formação</tspan><tspan lang="en">Education</tspan></text>
+            <rect class="tj-bar" x="20" y="64" width="208.5" height="22" rx="3" style="--d:4.9s"/>
+            <rect class="tj-bar pos" x="230" y="64" width="58.5" height="22" rx="3" style="--d:6.6s"/>
+            <text class="tj-lab hi" x="162.5" y="119" style="--d:10.7s;--l:5.5s">Afferolab</text>
+            <rect class="tj-bar" x="162.5" y="129" width="121.5" height="22" rx="3" style="--d:10.7s"/>
+            <text class="tj-lab hi" x="314.9" y="184" style="--d:16.7s;--l:7.5s">Equinor · Accenture</text>
+            <rect class="tj-bar" x="314.9" y="194" width="187.5" height="22" rx="3" style="--d:16.7s"/>
+            <rect class="tj-hatch" x="352.4" y="194" width="150" height="22" rx="3" style="--d:18.8s"/>
+            <text class="tj-note" x="352.4" y="234" style="--d:19.6s"><tspan lang="pt-BR">embarcado · 14x14</tspan><tspan lang="en">offshore · 14/14</tspan></text>
+            <text class="tj-lab hi" x="494" y="291" text-anchor="end" style="--d:24.7s;--l:5.5s">SBM Offshore</text>
+            <rect class="tj-bar" x="502.4" y="274" width="47.7" height="22" rx="3" style="--d:24.7s"/>
+            <text class="tj-lab hi" x="542" y="356" text-anchor="end" style="--d:30.7s;--l:6.3s">Nova Macabu</text>
+            <rect class="tj-bar now" x="550.1" y="339" width="37.8" height="22" rx="3" style="--d:30.7s"/>
+            <g class="tj-today"><g><line x1="587.9" y1="30" x2="587.9" y2="372"/><text x="587.9" y="22" text-anchor="middle"><tspan lang="pt-BR">HOJE</tspan><tspan lang="en">TODAY</tspan></text></g></g>
+          </svg>
+        </div>
+      </div>
+      <button class="tj-play" type="button" aria-label="Assistir à trajetória em 40 segundos · Play the 40-second path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
+      <div class="tj-ui">
+        <button type="button" class="tj-pause" hidden><span lang="pt-BR">❚❚ Pausar</span><span lang="en">❚❚ Pause</span></button>
+        <button type="button" class="tj-resume" hidden><span lang="pt-BR">▶ Continuar</span><span lang="en">▶ Resume</span></button>
+        <button type="button" class="tj-again" hidden><span lang="pt-BR">↺ Assistir de novo</span><span lang="en">↺ Watch again</span></button>
+      </div>
+      <div class="tj-prog" aria-hidden="true"></div>
+    </div>
+    <p class="tj-sr" lang="pt-BR">Resumo da animação: 2008 a 2016, Engenharia de Produção na Gama Filho e pós em Engenharia de Petróleo na UFRJ. 2012 a 2016, Afferolab, KPIs de um portfólio de projetos com a conta VALE acima de 40%. 2017 a 2024, Equinor via Accenture, de Analista Marítimo a Coordenador de Operações Logísticas Offshore em 15 meses, cinco anos embarcado em escala 14x14. 2024 a 2025, SBM Offshore, gestão de projetos em FPSOs. Desde 2025, Nova Macabu, ERP construído do zero no Microsoft 365, com mais de 35 módulos e 60 pessoas fora do papel em 8 meses.</p>
+    <p class="tj-sr" lang="en">Animation summary: 2008 to 2016, Production Engineering at Gama Filho and a postgraduate degree in Petroleum Engineering at UFRJ. 2012 to 2016, Afferolab, KPIs for a project portfolio with the VALE account above 40%. 2017 to 2024, Equinor through Accenture, from Marine Analyst to Offshore Logistics Operations Coordinator in 15 months, five years offshore on a 14/14 rotation. 2024 to 2025, SBM Offshore, project management on FPSOs. Since 2025, Nova Macabu, an ERP built from scratch on Microsoft 365, with 35+ modules and 60 people off paper in 8 months.</p>
+    <p class="tj-more"><a href="#erp"><span lang="pt-BR">Ver o estudo de caso do ERP →</span><span lang="en">See the ERP case study →</span></a></p>
   </div>
 </section>
 <section class="statement" aria-label="Declaração">
@@ -825,12 +1019,12 @@ html:not(.pages) .pager{display:none}
     <div class="psr">
       <article><h3><span lang="pt-BR">Problema</span><span lang="en">Problem</span></h3><p lang="pt-BR">Papel, planilhas soltas em vários computadores e quatro aplicativos com senhas próprias: escala, diesel, infrações e atendimento. Dados em lugares diferentes, sem histórico confiável e sem visão do que estava vencendo.</p><p lang="en">Paper, loose spreadsheets on several computers and four apps with their own passwords: shift schedule, diesel, violations and customer service. Data in different places, no reliable history and no view of what was falling due.</p></article>
       <article><h3><span lang="pt-BR">Solução</span><span lang="en">Solution</span></h3><p lang="pt-BR">Um único sistema com login pela conta da empresa. Cada departamento vê só os seus módulos. As listas do SharePoint são a fonte da verdade e a automação entra apenas onde algo precisa rodar sem usuário.</p><p lang="en">One system with company-account sign-in. Each department sees only its own modules. SharePoint lists are the source of truth and automation is used only where something must run without a user.</p></article>
-      <article><h3><span lang="pt-BR">Resultado</span><span lang="en">Result</span></h3><p lang="pt-BR">Contas a pagar, caixa, DRE, investimentos e dívidas na mesma base, sem planilha paralela. Relatório executivo do mês em PDF, tarefas criadas a partir dos alertas, acesso por módulo sincronizado com o Entra ID e vídeos de ajuda dentro das telas.</p><p lang="en">Payables, cash, P&amp;L, investments and debt in one base, with no side spreadsheet. A monthly executive report in PDF, tasks created from alerts, per-module access synced with Entra ID and help videos inside the screens.</p></article>
+      <article><h3><span lang="pt-BR">Resultado</span><span lang="en">Result</span></h3><p lang="pt-BR">Contas a pagar, caixa, DRE, investimentos e dívidas na mesma base, sem planilha paralela. Relatório executivo do mês em PDF, movimento diário das agências conferido viagem a viagem, acesso por módulo sincronizado com o Entra ID e vídeos de ajuda dentro das telas.</p><p lang="en">Payables, cash, P&amp;L, investments and debt in one base, with no side spreadsheet. A monthly executive report in PDF, ticket-office sales checked trip by trip, per-module access synced with Entra ID and help videos inside the screens.</p></article>
     </div>
 
     <div class="kpis">
       <div class="kpi"><b>+35</b><span lang="pt-BR">módulos em uso ou em piloto, em 8 áreas da empresa</span><span lang="en">modules live or in pilot, across 8 areas of the company</span></div>
-      <div class="kpi"><b>7</b><span lang="pt-BR">semanas da v0.1 à v0.14.41, cada versão com testes automatizados e revisão independente</span><span lang="en">weeks from v0.1 to v0.14.41, each release with automated tests and an independent review</span></div>
+      <div class="kpi"><b>7</b><span lang="pt-BR">semanas da v0.1 à v0.14, cada versão com testes automatizados e revisão independente</span><span lang="en">weeks from v0.1 to v0.14, each release with automated tests and an independent review</span></div>
       <div class="kpi"><b>12</b><span lang="pt-BR">sites do SharePoint como base de dados, com acesso sincronizado a grupos do Entra ID</span><span lang="en">SharePoint sites as the data layer, with access synced to Entra ID groups</span></div>
       <div class="kpi"><b>R$&nbsp;0</b><span lang="pt-BR">de software adicional: roda sobre o Microsoft 365 que a empresa já tinha</span><span lang="en">in additional software: it runs on the Microsoft 365 the company already had</span></div>
     </div>
@@ -921,10 +1115,10 @@ html:not(.pages) .pager{display:none}
     <div class="modules">
       <div class="modules-head">
         <h3 class="h3"><span lang="pt-BR">Módulos em uso, em implantação</span><span lang="en">Modules in use, in rollout</span></h3>
-        <span class="muted small"><span lang="pt-BR">Novembro de 2026 · v0.14.41 · os principais de mais de 35</span><span lang="en">November 2026 · v0.14.41 · the main ones out of 35+</span></span>
+        <span class="muted small"><span lang="pt-BR">Dezembro de 2026 · v0.14.207 · os principais de mais de 35</span><span lang="en">December 2026 · v0.14.207 · the main ones out of 35+</span></span>
       </div>
       <div class="mgrid"><article class="mod"><span class="dept"><span lang="pt-BR">Financeiro</span><span lang="en">Finance</span></span><h4><span lang="pt-BR">Contas a Pagar e Obrigações</span><span lang="en">Accounts Payable and Obligations</span></h4><p lang="pt-BR">Faturas por competência e centro de custo, estorno, juros e pagamento parcial; NF, boleto e comprovante anexados; pacote do mês para a contabilidade.</p><p lang="en">Bills by accounting period and cost center, with reversal, interest and partial payment; invoice, payment slip and receipt attached; a monthly package for the accountant.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Financeiro</span><span lang="en">Finance</span></span><h4><span lang="pt-BR">Fluxo de Caixa</span><span lang="en">Cash Flow</span></h4><p lang="pt-BR">Boletim do dia, movimento e fechamento do mês; painel com entradas, despesas pagas e resultado; o que vence nas próximas semanas.</p><p lang="en">Daily bulletin, cash movements and month-end close; a dashboard of inflows, paid expenses and result; what falls due in the coming weeks.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Diretoria</span><span lang="en">Management</span></span><h4><span lang="pt-BR">DRE gerencial</span><span lang="en">Management P&amp;L</span></h4><p lang="pt-BR">Montada a partir das contas e do caixa; margens, ponto de equilíbrio e custo por passageiro com semáforo.</p><p lang="en">Built from payables and cash; margins, break-even point and cost per passenger with traffic lights.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Diretoria</span><span lang="en">Management</span></span><h4><span lang="pt-BR">CAPEX / OPEX e investimentos</span><span lang="en">CAPEX / OPEX and investments</span></h4><p lang="pt-BR">Saúde da empresa (margem, idade da frota, folga para investir), ativos com depreciação e plano de investimentos com a saída de caixa prevista.</p><p lang="en">Company health (margin, fleet age, room to invest), assets with depreciation and an investment plan with expected cash outflow.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Diretoria</span><span lang="en">Management</span></span><h4><span lang="pt-BR">Relatório Executivo</span><span lang="en">Executive Report</span></h4><p lang="pt-BR">O mês em folhas A4, com oito origens de dados do próprio ERP, textos editáveis, versões finais em PDF e comparação entre versões.</p><p lang="en">The month on A4 pages, drawing on eight data sources inside the ERP, with editable text, final versions in PDF and side-by-side comparison.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Diretoria</span><span lang="en">Management</span></span><h4><span lang="pt-BR">Gestão de Dívidas</span><span lang="en">Debt Management</span></h4><p lang="pt-BR">Bancos, tributos parcelados e acordos, parcela por parcela, em listas restritas à diretoria. Nasceu como plataforma à parte e entrou no ERP em outubro.</p><p lang="en">Bank loans, tax installments and settlements, installment by installment, in lists restricted to management. It started as a separate platform and moved into the ERP in October.</p></article></div>
-      <details class="more"><summary class="more-btn"><span lang="pt-BR">Ver todos os módulos (+10)</span><span lang="en">See all modules (+10)</span></summary><div class="mgrid"><article class="mod"><span class="dept"><span lang="pt-BR">Financeiro</span><span lang="en">Finance</span></span><h4><span lang="pt-BR">Movimento Diário e de Caixa</span><span lang="en">Daily Sales and Cash Movement</span></h4><p lang="pt-BR">Fechamento das agências por turno, com a tarifa vigente no Diário Oficial, aprovação do administrador e importação de Excel feito offline.</p><p lang="en">Ticket-office close by shift, priced at the fare in force in the Official Gazette, with administrator approval and import of spreadsheets filled in offline.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Diretoria</span><span lang="en">Management</span></span><h4><span lang="pt-BR">Cadastros Mestres</span><span lang="en">Master Data</span></h4><p lang="pt-BR">Centros de custo, plano de contas e CNPJs da empresa como fonte única para todos os módulos; item usado é inativado, nunca excluído.</p><p lang="en">Cost centers, chart of accounts and company tax IDs as the single source for every module; an item in use is deactivated, never deleted.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Operacional</span><span lang="en">Operations</span></span><h4><span lang="pt-BR">Frota</span><span lang="en">Fleet</span></h4><p lang="pt-BR">Ficha de cada ônibus com documentos, vistorias, higienização e multas, e alertas de vencimento.</p><p lang="en">A record for each bus with documents, inspections, sanitation and fines, plus expiry alerts.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Operacional</span><span lang="en">Operations</span></span><h4><span lang="pt-BR">Central de Tarefas</span><span lang="en">Task Center</span></h4><p lang="pt-BR">Tarefas manuais e geradas pelos alertas do ERP, em lista, quadro Kanban, calendário e cronograma.</p><p lang="en">Manual tasks and tasks generated from ERP alerts, as a list, Kanban board, calendar and timeline.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Operacional</span><span lang="en">Operations</span></span><h4><span lang="pt-BR">Horários, tarifas e Diário Oficial</span><span lang="en">Timetables, fares and Official Gazette</span></h4><p lang="pt-BR">Quadro de horários, tarifas por trecho com vigência e o registro de cada portaria publicada.</p><p lang="en">Timetables, fares per route section with validity dates and a record of every published ordinance.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Operacional</span><span lang="en">Operations</span></span><h4><span lang="pt-BR">Infrações e Diesel</span><span lang="en">Violations and Diesel</span></h4><p lang="pt-BR">Telemetria por gravidade com aviso ao motorista no WhatsApp; abastecimentos e autonomia do tanque.</p><p lang="en">Telemetry incidents by severity with WhatsApp alerts to the driver; fuelling and tank autonomy.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Recursos Humanos</span><span lang="en">Human Resources</span></span><h4><span lang="pt-BR">Funcionários, ponto e consumíveis</span><span lang="en">Employees, time clock and consumables</span></h4><p lang="pt-BR">Cadastro com dados pessoais em lista restrita (LGPD), controle de ponto, avaliação de desempenho e estoque calculado pelas movimentações.</p><p lang="en">Employee records with personal data in a restricted list (LGPD), time clock, performance reviews and stock calculated from movements.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Diretoria</span><span lang="en">Management</span></span><h4><span lang="pt-BR">SAC e Pesquisa de Satisfação</span><span lang="en">Customer Service and Satisfaction Survey</span></h4><p lang="pt-BR">WhatsApp, site e e-mail em uma base única de chamados com classificação por IA, mais NPS e notas por bloco.</p><p lang="en">WhatsApp, web and e-mail in one ticket base with AI classification, plus NPS and scores by block.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Terceiros</span><span lang="en">Third parties</span></span><h4><span lang="pt-BR">Banco de Dados de Terceiros</span><span lang="en">Third-party register</span></h4><p lang="pt-BR">Fornecedores e prestadores por CNPJ ou CPF, com razão social, documentos, avaliação dos serviços e produtos fornecidos.</p><p lang="en">Suppliers and contractors by tax ID, with legal name, documents, service ratings and products supplied.</p></article><article class="mod wide"><span class="dept"><span lang="pt-BR">Sistema</span><span lang="en">System</span></span><h4><span lang="pt-BR">Usuários e permissões</span><span lang="en">Users and permissions</span> <span class="pill pill-dark">Entra ID</span></h4><p lang="pt-BR">Matriz por módulo e por página (nenhum, ver, editar, proprietário), na ordem do menu. Salvar o acesso de alguém já põe a pessoa nos grupos de segurança dos sites certos; “Visualizar como” mostra o ERP com o acesso de outra pessoa antes de liberar.</p><p lang="en">A matrix by module and page (none, view, edit, owner), in menu order. Saving someone's access adds them to the security groups of the right sites; “View as” shows the ERP with another person's access before it goes live.</p></article></div></details>
+      <details class="more"><summary class="more-btn"><span lang="pt-BR">Ver todos os módulos (+10)</span><span lang="en">See all modules (+10)</span></summary><div class="mgrid"><article class="mod"><span class="dept"><span lang="pt-BR">Financeiro</span><span lang="en">Finance</span></span><h4><span lang="pt-BR">Movimento Diário e de Caixa</span><span lang="en">Daily Sales and Cash Movement</span></h4><p lang="pt-BR">Conferência de cada viagem, trecho a trecho, com a tarifa do Diário Oficial, talões, relatório de viagem e caixa do dia; ao aprovar, alimenta a Estatística de Passageiros.</p><p lang="en">Each trip checked section by section at the Official Gazette fare, with ticket books, trip report and the day's cash; once approved, it feeds Passenger Statistics.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Diretoria</span><span lang="en">Management</span></span><h4><span lang="pt-BR">Cadastros Mestres</span><span lang="en">Master Data</span></h4><p lang="pt-BR">Centros de custo, plano de contas e CNPJs da empresa como fonte única para todos os módulos; item usado é inativado, nunca excluído.</p><p lang="en">Cost centers, chart of accounts and company tax IDs as the single source for every module; an item in use is deactivated, never deleted.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Operacional</span><span lang="en">Operations</span></span><h4><span lang="pt-BR">Frota</span><span lang="en">Fleet</span></h4><p lang="pt-BR">Ficha de cada ônibus com documentos, vistorias, higienização, multas e a estrutura em 2D e 3D, com alertas de vencimento.</p><p lang="en">A record for each bus with documents, inspections, sanitation, fines and its 2D and 3D structure, plus expiry alerts.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Diretoria</span><span lang="en">Management</span></span><h4><span lang="pt-BR">Passageiros e Painel de Operação</span><span lang="en">Passengers and Operations Dashboard</span></h4><p lang="pt-BR">Passageiros por viagem, linha e horário, com projeção dos dias sem lançamento e um painel pronto para a TV da empresa.</p><p lang="en">Passengers by trip, line and departure, with a projection for days not yet entered and a dashboard ready for the office TV.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Operacional</span><span lang="en">Operations</span></span><h4><span lang="pt-BR">Horários, tarifas e Diário Oficial</span><span lang="en">Timetables, fares and Official Gazette</span></h4><p lang="pt-BR">Quadro de horários, tarifas por trecho com vigência e o registro de cada portaria publicada.</p><p lang="en">Timetables, fares per route section with validity dates and a record of every published ordinance.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Operacional</span><span lang="en">Operations</span></span><h4><span lang="pt-BR">Infrações e Diesel</span><span lang="en">Violations and Diesel</span></h4><p lang="pt-BR">Telemetria por gravidade com aviso ao motorista no WhatsApp; abastecimentos e autonomia do tanque.</p><p lang="en">Telemetry incidents by severity with WhatsApp alerts to the driver; fuelling and tank autonomy.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Recursos Humanos</span><span lang="en">Human Resources</span></span><h4><span lang="pt-BR">Funcionários, ponto e consumíveis</span><span lang="en">Employees, time clock and consumables</span></h4><p lang="pt-BR">Cadastro com dados pessoais em lista restrita (LGPD), controle de ponto, avaliação de desempenho e estoque calculado pelas movimentações.</p><p lang="en">Employee records with personal data in a restricted list (LGPD), time clock, performance reviews and stock calculated from movements.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Diretoria</span><span lang="en">Management</span></span><h4><span lang="pt-BR">SAC e Pesquisa de Satisfação</span><span lang="en">Customer Service and Satisfaction Survey</span></h4><p lang="pt-BR">WhatsApp, site e e-mail em uma base única de chamados com classificação por IA, mais NPS e notas por bloco.</p><p lang="en">WhatsApp, web and e-mail in one ticket base with AI classification, plus NPS and scores by block.</p></article><article class="mod"><span class="dept"><span lang="pt-BR">Terceiros</span><span lang="en">Third parties</span></span><h4><span lang="pt-BR">Banco de Dados de Terceiros</span><span lang="en">Third-party register</span></h4><p lang="pt-BR">Fornecedores e prestadores por CNPJ ou CPF, com razão social, documentos, avaliação dos serviços e produtos fornecidos.</p><p lang="en">Suppliers and contractors by tax ID, with legal name, documents, service ratings and products supplied.</p></article><article class="mod wide"><span class="dept"><span lang="pt-BR">Sistema</span><span lang="en">System</span></span><h4><span lang="pt-BR">Usuários e permissões</span><span lang="en">Users and permissions</span> <span class="pill pill-dark">Entra ID</span></h4><p lang="pt-BR">Matriz por módulo e por página (nenhum, ver, editar, proprietário), na ordem do menu. Salvar o acesso de alguém já põe a pessoa nos grupos de segurança dos sites certos; “Visualizar como” mostra o ERP com o acesso de outra pessoa antes de liberar.</p><p lang="en">A matrix by module and page (none, view, edit, owner), in menu order. Saving someone's access adds them to the security groups of the right sites; “View as” shows the ERP with another person's access before it goes live.</p></article></div></details>
     </div>
 
     <!-- Telas: capturas reais do ERP v0.14.41 na bancada de testes, com massa simulada (04/11/2026) -->
@@ -936,10 +1130,9 @@ html:not(.pages) .pager{display:none}
       <figure><a lang="pt-BR" href="assets/img/erp-capex.webp" target="_blank" rel="noopener"><img src="assets/img/erp-capex.webp" alt="Painel de CAPEX e OPEX com a saúde financeira da empresa (dados simulados)" width="1600" height="1000" loading="lazy" decoding="async"></a><a lang="en" href="assets/img/erp-capex-en.webp" target="_blank" rel="noopener"><img src="assets/img/erp-capex-en.webp" alt="CAPEX and OPEX dashboard with the company's financial health (simulated data)" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption><span lang="pt-BR">CAPEX / OPEX: margem, reinvestimento, idade da frota e folga para investir.</span><span lang="en">CAPEX / OPEX: margin, reinvestment, fleet age and room to invest.</span></figcaption></figure>
       <figure><a lang="pt-BR" href="assets/img/erp-invest.webp" target="_blank" rel="noopener"><img src="assets/img/erp-invest.webp" alt="Plano de investimentos com a saída de caixa prevista em 24 meses (dados simulados)" width="1600" height="1000" loading="lazy" decoding="async"></a><a lang="en" href="assets/img/erp-invest-en.webp" target="_blank" rel="noopener"><img src="assets/img/erp-invest-en.webp" alt="Investment plan with expected cash outflow over 24 months (simulated data)" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption><span lang="pt-BR">Plano de investimentos: propostas, financiamento e saída de caixa em 24 meses.</span><span lang="en">Investment plan: proposals, financing and 24-month cash outflow.</span></figcaption></figure>
       <figure><a lang="pt-BR" href="assets/img/erp-executivo.webp" target="_blank" rel="noopener"><img src="assets/img/erp-executivo.webp" alt="Relatório executivo mensal de saúde operacional (dados simulados)" width="1600" height="1000" loading="lazy" decoding="async"></a><a lang="en" href="assets/img/erp-executivo-en.webp" target="_blank" rel="noopener"><img src="assets/img/erp-executivo-en.webp" alt="Monthly executive health report (simulated data)" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption><span lang="pt-BR">Relatório Executivo: o mês em um documento pronto para a diretoria.</span><span lang="en">Executive Report: the month in one document, ready for management.</span></figcaption></figure>
-      <figure><a lang="pt-BR" href="assets/img/erp-tarefas.webp" target="_blank" rel="noopener"><img src="assets/img/erp-tarefas.webp" alt="Central de Tarefas em quadro Kanban (dados simulados)" width="1600" height="1000" loading="lazy" decoding="async"></a><a lang="en" href="assets/img/erp-tarefas-en.webp" target="_blank" rel="noopener"><img src="assets/img/erp-tarefas-en.webp" alt="Task center in a Kanban board (simulated data)" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption><span lang="pt-BR">Central de Tarefas: o ERP cria tarefas sozinho a partir dos alertas.</span><span lang="en">Task Center: the ERP creates tasks on its own from alerts.</span></figcaption></figure>
       <figure><a lang="pt-BR" href="assets/img/erp-frota.webp" target="_blank" rel="noopener"><img src="assets/img/erp-frota.webp" alt="Frota com a saúde de cada ônibus e os alertas de documentos (dados simulados)" width="1600" height="1000" loading="lazy" decoding="async"></a><a lang="en" href="assets/img/erp-frota-en.webp" target="_blank" rel="noopener"><img src="assets/img/erp-frota-en.webp" alt="Fleet view with each bus's health and document alerts (simulated data)" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption><span lang="pt-BR">Frota: documentos, vistorias e alertas de cada veículo.</span><span lang="en">Fleet: documents, inspections and alerts for each vehicle.</span></figcaption></figure>
     </div>
-    <p class="shots-hint" aria-hidden="true"><span lang="pt-BR">Deslize para ver as 9 telas →</span><span lang="en">Swipe to see all 9 screens →</span></p>
+    <p class="shots-hint" aria-hidden="true"><span lang="pt-BR">Deslize para ver as 8 telas →</span><span lang="en">Swipe to see all 8 screens →</span></p>
     <p class="muted small shots-note"><span lang="pt-BR"><strong>Dados simulados.</strong> Capturas reais do ERP, com empresa, pessoas, placas e valores fictícios. Clique numa tela para ampliar.</span><span lang="en"><strong>Simulated data.</strong> Real ERP screens with a fictitious company, people, plates and figures; the interface is shown translated into English (the ERP itself runs in Portuguese). Click a screen to enlarge it.</span></p>
 
     <!-- Decisões -->
@@ -971,7 +1164,7 @@ html:not(.pages) .pager{display:none}
       <p class="lead"><span lang="pt-BR">Do ponto de partida à versão em uso hoje. Mostra o caminho, não só o resultado.</span><span lang="en">From the starting point to the version in use today. It shows the path, not just the result.</span></p>
     </div>
     <div class="log">
-      <details class="more log-earlier"><summary class="more-btn"><span lang="pt-BR">Ver os marcos anteriores (+16)</span><span lang="en">See earlier milestones (+16)</span></summary>
+      <details class="more log-earlier"><summary class="more-btn"><span lang="pt-BR">Ver os marcos anteriores (+20)</span><span lang="en">See earlier milestones (+20)</span></summary>
       <article><time datetime="2025-09"><span lang="pt-BR">set 2025</span><span lang="en">Sep 2025</span><small><span lang="pt-BR">início</span><span lang="en">start</span></small></time><div><h3><span lang="pt-BR">Ponto de partida</span><span lang="en">Starting point</span> <span class="pill"><span lang="pt-BR">M365</span><span lang="en">M365</span></span></h3><p lang="pt-BR">Entrada na empresa: papel, planilhas legadas e nenhum ambiente colaborativo. Começa a implantação do Microsoft 365 e a estruturação dos sites do SharePoint por área.</p><p lang="en">Joining the company: paper, legacy spreadsheets and no collaborative environment. Deployment of Microsoft 365 begins, with SharePoint sites structured by department.</p></div></article>
       <article><time datetime="2026-05"><span lang="pt-BR">mai 2026</span><span lang="en">May 2026</span><small><span lang="pt-BR">8 meses depois</span><span lang="en">8 months later</span></small></time><div><h3><span lang="pt-BR">Microsoft 365 no ar em 8 meses</span><span lang="en">Microsoft 365 live in 8 months</span> <span class="pill"><span lang="pt-BR">marco</span><span lang="en">milestone</span></span></h3><p lang="pt-BR">SharePoint estruturado como base de dados da operação: sites por departamento, bibliotecas de documentos e fluxos de dados substituindo controles manuais em operações, financeiro, RH e frota. Primeiro fluxo estruturado de contas a pagar.</p><p lang="en">SharePoint structured as the operation's data layer: department sites, document libraries and data flows replacing manual controls across operations, finance, HR and fleet. First structured accounts-payable workflow.</p></div></article>
       <article><time datetime="2026-07"><span lang="pt-BR">jul 2026</span><span lang="en">Jul 2026</span><small><span lang="pt-BR">piloto</span><span lang="en">pilot</span></small></time><div><h3><span lang="pt-BR">Escala da agência</span><span lang="en">Agency shift schedule</span> <span class="pill"><span lang="pt-BR">app 1</span><span lang="en">app 1</span></span></h3><p lang="pt-BR">Primeiro aplicativo: escala por turnos acessível pelo celular, três níveis de acesso e custo zero. Nasceu de uma planilha impressa na parede.</p><p lang="en">First app: a shift schedule you can open on a phone, three access levels and zero cost. It started as a printed spreadsheet on the wall.</p></div></article>
@@ -988,9 +1181,13 @@ html:not(.pages) .pager{display:none}
       <article><time datetime="2026-10-16"><span lang="pt-BR">15–16 out 2026</span><span lang="en">15–16 Oct 2026</span></time><div><h3><span lang="pt-BR">Cadastros Mestres</span><span lang="en">Master Data</span> <span class="pill">v0.14.0 → v0.14.1</span></h3><p lang="pt-BR">Centros de custo, plano de contas e CNPJs viram fonte única: renomear muda todas as telas sem regravar faturas, e a DRE passa a ler o plano.</p><p lang="en">Cost centers, chart of accounts and tax IDs become a single source: renaming updates every screen without rewriting bills, and the P&amp;L reads from the chart of accounts.</p></div></article>
       <article><time datetime="2026-10-25"><span lang="pt-BR">20–25 out 2026</span><span lang="en">20–25 Oct 2026</span></time><div><h3><span lang="pt-BR">Ativos, DRE e CAPEX auditados de ponta a ponta</span><span lang="en">Assets, P&amp;L and CAPEX audited end to end</span> <span class="pill">v0.14.11 → v0.14.2x</span></h3><p lang="pt-BR">Ativos da Empresa passam à Diretoria e alimentam CAPEX e DRE. Mapeamento financeiro completo, da conta paga ao indicador, com cada divergência classificada por gravidade.</p><p lang="en">Company Assets move to Management and feed CAPEX and the P&amp;L. A complete financial mapping, from paid bill to indicator, with every discrepancy rated by severity.</p></div></article>
       <article><time datetime="2026-10-28"><span lang="pt-BR">28 out 2026</span><span lang="en">28 Oct 2026</span></time><div><h3><span lang="pt-BR">Movimento Diário das agências</span><span lang="en">Daily ticket-office sales</span> <span class="pill">v0.14.27</span></h3><p lang="pt-BR">Fechamento por turno com a tarifa vigente do Diário Oficial, trecho fora do Diário só com justificativa e importação de Excel preenchido offline.</p><p lang="en">Close by shift priced at the fare in force in the Official Gazette, route sections outside the Gazette only with a justification, and import of spreadsheets filled in offline.</p></div></article>
+<article><time datetime="2026-11-02"><span lang="pt-BR">2 nov 2026</span><span lang="en">2 Nov 2026</span></time><div><h3><span lang="pt-BR">Acesso sincronizado com o Entra ID</span><span lang="en">Access synced with Entra ID</span> <span class="pill">v0.14.38</span></h3><p lang="pt-BR">Um grupo de segurança por site. Liberar um módulo no ERP já dá à pessoa acesso ao site certo do SharePoint, com prévia antes de sincronizar todos.</p><p lang="en">One security group per site. Granting a module in the ERP gives the person access to the right SharePoint site, with a preview before syncing everyone.</p></div></article>
+      <article><time datetime="2026-11-03"><span lang="pt-BR">3 nov 2026</span><span lang="en">3 Nov 2026</span></time><div><h3><span lang="pt-BR">Vídeos de ajuda dentro das telas</span><span lang="en">Help videos inside the screens</span> <span class="pill">v0.14.39 → v0.14.41</span></h3><p lang="pt-BR">Matriz de permissões na ordem do menu e vídeos curtos de cada módulo abertos pelo ícone ▶, enviados pelo próprio ERP.</p><p lang="en">Permission matrix in menu order and short videos for each module opened from the ▶ icon, uploaded through the ERP itself.</p></div></article>
+      <article><time datetime="2026-11-08"><span lang="pt-BR">8 nov 2026</span><span lang="en">8 Nov 2026</span></time><div><h3><span lang="pt-BR">Financeiro revisado de ponta a ponta</span><span lang="en">Finance reviewed end to end</span> <span class="pill">v0.14.42 → v0.14.47</span></h3><p lang="pt-BR">Início redesenhado e inspeção do Financeiro contra a DRE: 23 correções de confiabilidade, da gravação das contas à DRE batendo com o CAPEX.</p><p lang="en">A redesigned home page and a review of Finance against the P&amp;L: 23 reliability fixes, from saving bills to the P&amp;L matching CAPEX.</p></div></article>
+      <article><time datetime="2026-11-25"><span lang="pt-BR">20–25 nov 2026</span><span lang="en">20–25 Nov 2026</span></time><div><h3><span lang="pt-BR">Passageiros, Painel de Operação e o ônibus em 3D</span><span lang="en">Passengers, Operations Dashboard and the bus in 3D</span> <span class="pill">v0.14.87 → v0.14.106</span></h3><p lang="pt-BR">Código de acesso com Face ID no celular, Estatística de Passageiros refeita com folha de emergência, painel da diretoria pronto para a TV e a estrutura de cada ônibus em 2D e 3D.</p><p lang="en">An access code with Face ID on the phone, Passenger Statistics rebuilt with an emergency sheet, a management dashboard ready for the TV and each bus structure in 2D and 3D.</p></div></article>
       </details>
-      <article><time datetime="2026-11-02"><span lang="pt-BR">2 nov 2026</span><span lang="en">2 Nov 2026</span></time><div><h3><span lang="pt-BR">Acesso sincronizado com o Entra ID</span><span lang="en">Access synced with Entra ID</span> <span class="pill">v0.14.38</span></h3><p lang="pt-BR">Um grupo de segurança por site. Liberar um módulo no ERP já dá à pessoa acesso ao site certo do SharePoint, com prévia antes de sincronizar todos.</p><p lang="en">One security group per site. Granting a module in the ERP gives the person access to the right SharePoint site, with a preview before syncing everyone.</p></div></article>
-      <article><time datetime="2026-11-03"><span lang="pt-BR">3 nov 2026</span><span lang="en">3 Nov 2026</span><small><span lang="pt-BR">em uso</span><span lang="en">in use</span></small></time><div><h3><span lang="pt-BR">Vídeos de ajuda dentro das telas</span><span lang="en">Help videos inside the screens</span> <span class="pill">v0.14.39 → v0.14.41</span></h3><p lang="pt-BR">Matriz de permissões na ordem do menu e vídeos curtos de cada módulo abertos pelo ícone ▶, enviados pelo próprio ERP. É a versão em uso hoje.</p><p lang="en">Permission matrix in menu order and short videos for each module opened from the ▶ icon, uploaded through the ERP itself. This is the version in use today.</p></div></article>
+      <article><time datetime="2026-12-04"><span lang="pt-BR">2–4 dez 2026</span><span lang="en">2–4 Dec 2026</span></time><div><h3><span lang="pt-BR">Movimento Diário por viagem</span><span lang="en">Daily sales by trip</span> <span class="pill">v0.14.166 → v0.14.196</span></h3><p lang="pt-BR">O fechamento passa a ser por viagem e alimenta o relatório de viagem, os talões, o caixa e a Estatística de Passageiros. Avaliação ponta a ponta com revisor independente: pronto para uso.</p><p lang="en">The close is now made per trip and feeds the trip report, ticket books, cash and Passenger Statistics. An end-to-end evaluation with an independent reviewer: ready for use.</p></div></article>
+      <article><time datetime="2026-12-06"><span lang="pt-BR">4–6 dez 2026</span><span lang="en">4–6 Dec 2026</span><small><span lang="pt-BR">em uso</span><span lang="en">in use</span></small></time><div><h3><span lang="pt-BR">ERP instalável e padrão visual único</span><span lang="en">Installable ERP and one visual standard</span> <span class="pill">v0.14.197 → v0.14.207</span></h3><p lang="pt-BR">O ERP vira aplicativo no celular e no computador, com código de acesso e Windows Hello ou Touch ID. Uma leitura de design em 95 páginas deixa botões e cores num padrão só, com contraste AA. É a versão em uso hoje.</p><p lang="en">The ERP becomes an app on phone and computer, with an access code and Windows Hello or Touch ID. A design review across 95 pages puts buttons and colors on one standard, with AA contrast. This is the version in use today.</p></div></article>
       <article class="next"><time><span lang="pt-BR">próximo</span><span lang="en">next</span></time><div><h3><span lang="pt-BR">Versão 1.0: o ERP oficial</span><span lang="en">Version 1.0: the official ERP</span></h3><p lang="pt-BR">Hoje o ERP está publicado e em uso, ainda em implantação, por isso a numeração v0.x. A v1.0 marca a entrada oficial: todos os usuários no sistema, autenticação em dois fatores em todas as contas e o financeiro fechado, com caixa, DRE e CAPEX batendo entre si.</p><p lang="en">Today the ERP is live and in use, still in rollout, hence the v0.x numbering. Version 1.0 marks the official go-live: every user in the system, two-factor authentication on every account and finance closed out, with cash, P&amp;L and CAPEX reconciling with each other.</p></div></article>
     </div>
   </div>
@@ -1048,7 +1245,7 @@ html:not(.pages) .pager{display:none}
       <a class="brand" href="#inicio"><svg viewBox="6 6 52 52" aria-hidden="true"><path d="M32.0 8.0L52.78 20.0L32.0 32.0L11.22 20.0Z" class="mk-top"/><path d="M11.22 44.0L32.0 56.0L32.0 32.0L11.22 20.0Z" class="mk-left"/><path d="M52.78 44.0L32.0 56.0L32.0 32.0L52.78 20.0Z" class="mk-right"/><path d="M15.79 29.84L32.0 39.2L32.0 41.36L15.79 32.0Z" class="mk-bar"/><path d="M32.0 39.2L35.74 37.04L35.74 39.2L32.0 41.36Z" class="mk-bar2"/><path d="M21.61 37.76L32.0 43.76L32.0 45.92L21.61 39.92Z" class="mk-bar"/><path d="M32.0 43.76L41.35 38.36L41.35 40.52L32.0 45.92Z" class="mk-bar2"/><path d="M27.01 45.44L32.0 48.32L32.0 50.48L27.01 47.6Z" class="mk-bar"/><path d="M32.0 48.32L46.55 39.92L46.55 42.08L32.0 50.48Z" class="mk-bar2"/><path d="M32.0 33.92L32.0 54.08" fill="none" class="mk-line" stroke-dasharray="2.4 1.8"/></svg><span>Rafael Oertel</span></a>
       <nav class="fnav" aria-label="Rodapé"><a href="#inicio"><span lang="pt-BR">Início</span><span lang="en">Home</span></a><a href="#sobre"><span lang="pt-BR">Sobre</span><span lang="en">About</span></a><a href="#metodo"><span lang="pt-BR">Como trabalho</span><span lang="en">How I work</span></a><a href="#trajetoria"><span lang="pt-BR">Trajetória</span><span lang="en">Experience</span></a><a href="#erp"><span lang="pt-BR">Estudo de caso</span><span lang="en">Case study</span></a><a href="#contato"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></a></nav>
     </div>
-    <p class="fine"><span lang="pt-BR">© <span class="ano">2026</span> Rafael Oertel. Site feito à mão em HTML, sem rastreadores, com assistência de inteligência artificial; o conteúdo e as decisões são meus. Versão 0.6.0 do site · atualizado em 25 de novembro de 2026.</span><span lang="en">© <span class="ano">2026</span> Rafael Oertel. Hand-built HTML site, no trackers, made with AI assistance; the content and the decisions are mine. Site version 0.6.0 · updated 25 November 2026.</span></p>
+    <p class="fine"><span lang="pt-BR">© <span class="ano">2026</span> Rafael Oertel. Site feito à mão em HTML, sem rastreadores, com assistência de inteligência artificial; o conteúdo e as decisões são meus. Versão 0.6.2 do site · atualizado em 6 de dezembro de 2026.</span><span lang="en">© <span class="ano">2026</span> Rafael Oertel. Hand-built HTML site, no trackers, made with AI assistance; the content and the decisions are mine. Site version 0.6.2 · updated 6 December 2026.</span></p>
   </div>
   <a class="totop" id="totop" href="#topo" aria-label="Voltar ao topo · Back to top"><span aria-hidden="true">↑</span></a>
 </footer>
@@ -1160,5 +1357,29 @@ html:not(.pages) .pager{display:none}
 document.querySelectorAll('[data-since]').forEach(function(el){var p=el.getAttribute('data-since').split('-'),n=new Date(),m=(n.getFullYear()-p[0])*12+(n.getMonth()+1-p[1])+1;/* conta o mês inicial, como o LinkedIn */if(m<1)return;var y=Math.floor(m/12),r=m%12;var pt=(y?y+(y>1?' anos':' ano'):'')+(y&&r?' · ':'')+(r?r+(r>1?' meses':' mês'):'');var en=(y?y+(y>1?' yrs':' yr'):'')+(y&&r?' · ':'')+(r?r+(r>1?' mos':' mo'):'');el.querySelector('[lang="pt-BR"]').textContent=pt;el.querySelector('[lang="en"]').textContent=en;});
 </script>
 <script>addEventListener("beforeprint",()=>document.querySelectorAll("details.more").forEach(d=>d.open=true));</script>
+<script>
+/* v0.6.2 · trajetória em 40 segundos: toca ao aparecer na tela (uma vez), pausa ao sair; sem movimento reduzido */
+{const tj=document.getElementById('tj');
+ if(tj){
+  const q=s=>tj.querySelector(s), bP=q('.tj-play'), bPa=q('.tj-pause'), bR=q('.tj-resume'), bA=q('.tj-again'), prog=q('.tj-prog');
+  let rm=false; try{ rm=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  let started=false;
+  const ui=s=>{ bPa.hidden=s!=='play'; bR.hidden=s!=='pause'; bA.hidden=s!=='done'; };
+  const start=()=>{ tj.classList.remove('tj-on','tj-pz','tj-end'); void tj.offsetWidth; tj.classList.add('tj-on'); started=true; ui('play'); };
+  const pause=()=>{ tj.classList.add('tj-pz'); ui('pause'); };
+  bP.addEventListener('click',start); bA.addEventListener('click',start);
+  bPa.addEventListener('click',pause);
+  bR.addEventListener('click',()=>{ tj.classList.remove('tj-pz'); ui('play'); });
+  prog.addEventListener('animationend',()=>{ tj.classList.add('tj-end'); ui('done'); });
+  if(!rm && 'IntersectionObserver' in window){
+   const io=new IntersectionObserver(es=>{ for(const e of es){
+     if(e.isIntersecting && e.intersectionRatio>=.6 && !started) start();
+     else if(!e.isIntersecting && tj.classList.contains('tj-on') && !tj.classList.contains('tj-end') && !tj.classList.contains('tj-pz')) pause();
+   } },{threshold:[0,.6]});
+   io.observe(tj);
+  }
+  window.tjStart=start;
+ }}
+</script>
 </body>
 </html>
